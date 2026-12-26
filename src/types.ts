@@ -1322,6 +1322,12 @@ export interface operations {
                         /** @default 001 */
                         medioPago?: string;
                     };
+                    retencion?: {
+                        /** @default 3 */
+                        porcentaje?: number;
+                        base: number;
+                        monto: number;
+                    };
                     guiaRemision?: {
                         /**
                          * @default 09
@@ -3216,6 +3222,7 @@ export interface operations {
                         /** @default 0 */
                         montoOtrosCargos?: number;
                         montoTotal: number;
+                        porcentajeIgv?: number;
                     }[];
                 };
             };
@@ -5537,6 +5544,8 @@ export interface operations {
                     requestsPerMinute?: number;
                     /** @default true */
                     allowDespatch?: boolean;
+                    /** @default true */
+                    quotaRenews?: boolean;
                     /** @default 0 */
                     price?: number;
                     /** @default PEN */
@@ -5620,6 +5629,7 @@ export interface operations {
                     maxRucs?: number;
                     requestsPerMinute?: number;
                     allowDespatch?: boolean;
+                    quotaRenews?: boolean;
                     price?: number;
                     currency?: string;
                     sortOrder?: number;
